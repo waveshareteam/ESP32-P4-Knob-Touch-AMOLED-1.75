@@ -105,7 +105,7 @@ The sensor and control examples report through the 115200-baud serial monitor. T
 | ESP-IDF factory application | `v6.1` | 1 |
 | Arduino examples | `3.3.12` | 16 |
 
-The target is `esp32p4`; the framework configuration is maintained in [product.json](.github/product.json).
+The ESP-IDF examples and factory application use LVGL 9. The target is `esp32p4`; the framework configuration is maintained in [product.json](.github/product.json).
 
 The ESP-IDF examples and factory application share a [board manifest](examples/esp-idf/common/knob_board_pack/idf_component.yml) that pins [waveshare_boards](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_p4_knob_touch_amoled_1_75) to 0.3.9 and ESP Board Manager to 0.7.5. In each project directory, install `esp-bmgr-assist` and select the board before building.
 

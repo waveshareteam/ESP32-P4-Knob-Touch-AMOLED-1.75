@@ -9,6 +9,10 @@ dependencies:
     public: true
   espressif/esp_lcd_co5300: "2.0.2"
   waveshare/esp_lcd_touch_cst9217: "2.0.0"
+  # The public display API uses LVGL 9 types. The adapter also accepts LVGL 8.
+  lvgl/lvgl:
+    version: "9.*"
+    public: true
   espressif/esp_lvgl_adapter:
     version: "0.7.3"
     public: true

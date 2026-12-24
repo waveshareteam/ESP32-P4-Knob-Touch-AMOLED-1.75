@@ -105,7 +105,7 @@ Arduino 开发请安装 **ESP32 by Espressif Systems** `3.3.12`，再打开 `exa
 | ESP-IDF 出厂应用 | `v6.1` | 1 |
 | Arduino 示例 | `3.3.12` | 16 |
 
-目标芯片为 `esp32p4`，框架配置统一记录在 [product.json](.github/product.json) 中。
+ESP-IDF 示例与出厂应用使用 LVGL 9。目标芯片为 `esp32p4`，框架配置统一记录在 [product.json](.github/product.json) 中。
 
 ESP-IDF 示例与出厂应用通过[共享板卡清单](examples/esp-idf/common/knob_board_pack/idf_component.yml)固定使用 [waveshare_boards](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_p4_knob_touch_amoled_1_75) 0.3.9 和 ESP Board Manager 0.7.5。在各自的工程目录下安装 `esp-bmgr-assist` 并选板，再构建工程。
 
