@@ -16,6 +16,9 @@
   "factory_firmware": {
     "esp_idf": "v6.1"
   },
+  "board_manager": {
+    "board": "esp32_p4_knob_touch_amoled_1_75"
+  },
   "overrides": {
     "markdown_audit": {
       "classification_rules": [
@@ -41,6 +44,9 @@
       "esp_idf_shared_patterns": [
         "examples/esp-idf/common/knob_board/**",
         "examples/esp-idf/common/knob_wireless/**"
+      ],
+      "global_build_patterns": [
+        "examples/esp-idf/common/knob_board_pack/**"
       ]
     }
   }

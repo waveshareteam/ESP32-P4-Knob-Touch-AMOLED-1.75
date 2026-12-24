@@ -27,6 +27,8 @@ Xiaozhi connects to [xiaozhi.me](https://xiaozhi.me): connect Wi-Fi, then add th
 Use the factory ESP-IDF version listed in the [repository README](../../README.md), then run:
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+IDF_TARGET=esp32p4 idf.py bmgr -b esp32_p4_knob_touch_amoled_1_75
 idf.py set-target esp32p4 build flash monitor
 ```
 
@@ -38,4 +40,4 @@ The display opens the Brookesia launcher and its status bar. Open an application
 
 ## Troubleshooting
 
-CMake generates the board tables automatically; if `esp-bmgr-assist` is installed, build with `ESP_BOARD_MANAGER_SKIP_GEN_CHECK=1` to use those tables. Keep this project's `spiffs` directory because it is mounted at startup.
+Keep the [shared board manifest](../esp-idf/common/knob_board_pack/) alongside the factory project and rerun `bmgr` after changing board versions. Keep this project's `spiffs` directory because it is mounted at startup.

@@ -16,6 +16,8 @@
 插入 SD 卡后，在本示例目录中运行以下命令。ESP-IDF 版本请参见仓库 README。
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+IDF_TARGET=esp32p4 idf.py bmgr -b esp32_p4_knob_touch_amoled_1_75
 idf.py set-target esp32p4 build flash monitor
 ```
 

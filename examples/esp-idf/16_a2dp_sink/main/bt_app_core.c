@@ -149,7 +149,7 @@ static void bt_i2s_task_handler(void *arg)
                     ringbuffer_mode = RINGBUFFER_MODE_PREFETCHING;
                     break;
                 }
-                /* Write decoded PCM directly to BSP extra I2S/codec output */
+                /* Apply the selected channel mix and volume before writing to the codec. */
                 if (s_stereo_downmix_enabled) {
                     audio_mono_mix_stereo16le_in_place(data, item_size);
                 }

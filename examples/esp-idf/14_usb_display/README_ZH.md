@@ -16,6 +16,8 @@
 使用仓库 README 所列 ESP-IDF 版本编译、烧录，然后将开发板连接到电脑并安装兼容的 Espressif USB 显示驱动。
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+IDF_TARGET=esp32p4 idf.py bmgr -b esp32_p4_knob_touch_amoled_1_75
 idf.py set-target esp32p4 build flash monitor
 ```
 

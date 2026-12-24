@@ -27,6 +27,8 @@
 使用[仓库首页](../../README_ZH.md)列出的出厂 ESP-IDF 版本，然后运行：
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+IDF_TARGET=esp32p4 idf.py bmgr -b esp32_p4_knob_touch_amoled_1_75
 idf.py set-target esp32p4 build flash monitor
 ```
 
@@ -38,4 +40,4 @@ idf.py set-target esp32p4 build flash monitor
 
 ## 常见问题
 
-CMake 会自动生成板配置表；若已安装 `esp-bmgr-assist`，请设置 `ESP_BOARD_MANAGER_SKIP_GEN_CHECK=1` 后构建，以使用这些配置表。请保留本工程的 `spiffs` 目录，启动时会挂载它。
+请保留出厂工程依赖的[共享板卡清单](../esp-idf/common/knob_board_pack/)，板包版本变动后重新运行 `bmgr`。请保留本工程的 `spiffs` 目录，启动时会挂载它。

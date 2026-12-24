@@ -1,4 +1,6 @@
 dependencies:
+  knob_board_pack:
+    path: ../../common/knob_board_pack
   idf: ">=5.5.4"
   espressif/esp-dsp: "1.8.2"
   lvgl/lvgl: "9.5.0"
