@@ -1,5 +1,7 @@
 ## IDF Component Manager Manifest File
 dependencies:
+  knob_board_pack:
+    path: ../../common/knob_board_pack
   lvgl/lvgl:
     version: "9.4.*"
     public: true

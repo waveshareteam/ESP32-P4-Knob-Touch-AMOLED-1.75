@@ -15,6 +15,8 @@ This example initializes the on-board ES8389 playback path and plays a short, lo
 Run this command from this example directory using the ESP-IDF version listed in the repository README:
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+IDF_TARGET=esp32p4 idf.py bmgr -b esp32_p4_knob_touch_amoled_1_75
 idf.py set-target esp32p4 build flash monitor
 ```
 

@@ -114,7 +114,7 @@ CONFIG_FATFS_MAX_LFN=255
 CONFIG_FATFS_API_ENCODING_UTF_8=y
 
 # Board Manager devices and peripherals used by the esp32_p4_knob_touch_amoled_1_75 definition.
-# board_app checks this list against the generated board configuration at configure time.
+# knob_board_pack checks these settings against the selected board at configure time.
 CONFIG_ESP_BOARD_PERIPH_DSI_SUPPORT=y
 CONFIG_ESP_BOARD_PERIPH_GPIO_SUPPORT=y
 CONFIG_ESP_BOARD_PERIPH_I2C_SUPPORT=y

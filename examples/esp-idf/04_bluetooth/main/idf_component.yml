@@ -1,2 +1,4 @@
 dependencies:
+  knob_board_pack:
+    path: ../../common/knob_board_pack
   idf: ">=5.5.6"

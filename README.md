@@ -46,7 +46,7 @@ Download the file named `FactoryOnly` from [firmware/](firmware/) to restore the
 
 1. Install and activate ESP-IDF using the version in the development environment table below.
 2. Download or clone this repository, then open a terminal in the chosen example directory.
-3. Connect the board over USB and run `idf.py set-target esp32p4 build flash monitor`.
+3. Connect the board over USB. Follow the example’s **How to Run** steps to select the board, build and flash.
 4. Follow the example README for any required peripherals and expected result; start with [system information](examples/esp-idf/01_system_info/) or build the [factory application](examples/factory/).
 
 For Arduino, install **ESP32 by Espressif Systems** version `3.3.12`, then open a sketch under `examples/arduino/examples/`. Select **ESP32P4 Dev Module** and set Chip Variant to **v3.00 or newer**, Flash Size to **32 MB**, PSRAM to **Enabled**, and Partition Scheme to **32M Flash (13MB APP/6.75MB SPIFFS)**. Copy all contents of `examples/arduino/libraries/`, including `lv_conf.h` and `KnobWireless`, to the Arduino sketchbook libraries folder, or compile with `--libraries examples/arduino/libraries` in Arduino CLI. `KnobWireless` supplies a precompiled ESP32-P4 runtime for this core version; an ESP-IDF installation is not required for these sketches.
@@ -107,7 +107,15 @@ The sensor and control examples report through the 115200-baud serial monitor. T
 
 The target is `esp32p4`; the framework configuration is maintained in [product.json](.github/product.json).
 
-The ESP-IDF examples and the factory application get the Board Manager definition `esp32_p4_knob_touch_amoled_1_75` from the [`waveshare/waveshare_boards`](https://components.espressif.com/components/waveshare/waveshare_boards) component; CMake generates its tables inside each build directory. If `esp-bmgr-assist` is installed, set `ESP_BOARD_MANAGER_SKIP_GEN_CHECK=1` when building so its source-directory precheck does not reject those build-directory tables. Ordinary Arduino sketches use the `board_config`, `board_display`, and `board_audio` libraries under `examples/arduino/libraries/`.
+The ESP-IDF examples and factory application share a [board manifest](examples/esp-idf/common/knob_board_pack/idf_component.yml) that pins [waveshare_boards](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_p4_knob_touch_amoled_1_75) to 0.3.9 and ESP Board Manager to 0.7.5. In each project directory, install `esp-bmgr-assist` and select the board before building.
+
+```bash
+python -m pip install --upgrade esp-bmgr-assist
+IDF_TARGET=esp32p4 idf.py bmgr -b esp32_p4_knob_touch_amoled_1_75
+idf.py set-target esp32p4 build
+```
+
+Arduino uses the native [pin mapping](examples/arduino/libraries/board_config/pin_config.h) and its own drivers. Skip the Board Manager commands for sketches. The Arduino buttons sketch reads PWR as active high, while the ESP-IDF example reads it as active low.
 
 <a id="resources"></a>
 

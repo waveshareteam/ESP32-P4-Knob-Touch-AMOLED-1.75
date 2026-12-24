@@ -46,7 +46,7 @@
 
 1. 安装并启用下方开发环境表中的 ESP-IDF 版本。
 2. 下载或克隆仓库，在所选示例目录中打开终端。
-3. 通过 USB 连接开发板，运行 `idf.py set-target esp32p4 build flash monitor`。
+3. 通过 USB 连接开发板，按示例 README 中的「怎么运行」步骤选板、构建和烧录。
 4. 按示例 README 连接需要的外设并查看预期现象；可先运行[系统信息示例](examples/esp-idf/01_system_info/README_ZH.md)，或构建[出厂应用](examples/factory/README_ZH.md)。
 
 Arduino 开发请安装 **ESP32 by Espressif Systems** `3.3.12`，再打开 `examples/arduino/examples/` 中的草图。开发板选择 **ESP32P4 Dev Module**，并设置 Chip Variant 为 **v3.00 or newer**、Flash Size 为 **32 MB**、PSRAM 为 **Enabled**、Partition Scheme 为 **32M Flash (13MB APP/6.75MB SPIFFS)**。将 `examples/arduino/libraries/` 的全部内容（包括 `lv_conf.h` 与 `KnobWireless`）复制到 Arduino sketchbook 的 libraries 目录，或在 Arduino CLI 中使用 `--libraries examples/arduino/libraries`。`KnobWireless` 为此 core 版本提供预编译的 ESP32-P4 运行时；这些草图不需要安装 ESP-IDF。
@@ -107,7 +107,15 @@ Arduino 开发请安装 **ESP32 by Espressif Systems** `3.3.12`，再打开 `exa
 
 目标芯片为 `esp32p4`，框架配置统一记录在 [product.json](.github/product.json) 中。
 
-ESP-IDF 示例和出厂程序通过 [`waveshare/waveshare_boards`](https://components.espressif.com/components/waveshare/waveshare_boards) 组件获取 Board Manager 板定义 `esp32_p4_knob_touch_amoled_1_75`，CMake 会在各自的构建目录生成配置表。若已安装 `esp-bmgr-assist`，构建时设置 `ESP_BOARD_MANAGER_SKIP_GEN_CHECK=1`，避免其源码目录预检查误判这些构建目录中的配置表。普通 Arduino 草图使用 `examples/arduino/libraries/` 下的 `board_config`、`board_display` 与 `board_audio` 库。
+ESP-IDF 示例与出厂应用通过[共享板卡清单](examples/esp-idf/common/knob_board_pack/idf_component.yml)固定使用 [waveshare_boards](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_p4_knob_touch_amoled_1_75) 0.3.9 和 ESP Board Manager 0.7.5。在各自的工程目录下安装 `esp-bmgr-assist` 并选板，再构建工程。
+
+```bash
+python -m pip install --upgrade esp-bmgr-assist
+IDF_TARGET=esp32p4 idf.py bmgr -b esp32_p4_knob_touch_amoled_1_75
+idf.py set-target esp32p4 build
+```
+
+Arduino 使用原生[引脚映射](examples/arduino/libraries/board_config/pin_config.h)和独立驱动，无需运行上述命令。Arduino 按键示例按高电平识别 PWR 按下，ESP-IDF 示例按低电平识别。
 
 <a id="resources"></a>
 

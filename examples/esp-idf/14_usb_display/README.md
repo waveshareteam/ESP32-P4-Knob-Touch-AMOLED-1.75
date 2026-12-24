@@ -16,6 +16,8 @@ This example exposes the board as a 466 × 466 JPEG USB display for the Espressi
 Build and flash with the ESP-IDF version listed in the repository README, then connect the board to the PC and install the compatible Espressif USB-display driver.
 
 ```bash
+python -m pip install --upgrade esp-bmgr-assist
+IDF_TARGET=esp32p4 idf.py bmgr -b esp32_p4_knob_touch_amoled_1_75
 idf.py set-target esp32p4 build flash monitor
 ```
 
